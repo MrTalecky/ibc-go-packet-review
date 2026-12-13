@@ -1,0 +1,24 @@
+{
+  "cli": "codex-cli 0.166.0",
+  "flags": [
+    "--ignore-user-config",
+    "--ephemeral",
+    "-s",
+    "read-only",
+    "-m",
+    "gpt-6-luna",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "--json"
+  ],
+  "files": {
+    "eval/cases.py": "77af8070a53a325a62188e2bfa2b9eedd9229c70a1274214d64c77f553985287",
+    "eval/run.py": "bbcca92b1a10f539e2c7c860aa547cfff09f2fc6c2f2e99561526cea6e6c5223",
+    "eval/rubric.md": "e11dd93260a1d0d4288d7cd7742b3937cf33d7d098b06d0a2fbf9ce66be17f48",
+    "eval/check.py": "952c1c3470776ee5949f30c6dde0dadea13d80da941e68695d792e1ffc610981",
+    "eval/score.py": "f4f9fa752c65e65464da47625585d9ab31d1ae8988d73f93e38bfa1e17af7c19",
+    "skills/ibc-go-packet-review/SKILL.md": "1ef8879c94feae18a06ac395b7f29fb4bd02d13c032f23769914097699da9a69",
+    "skills/ibc-go-packet-review/references/lifecycle.md": "b3dc6a284f173d64b4c889a37a8a6ac03d009a83c333475dc3139fc718fd700e",
+    "skills/ibc-go-packet-review/references/transfer.md": "a9a274bfc6369bdd3b11a202f66cb247b607dffc0fd073d2bd8a2ddcd5d93ac1"
+  }
+}

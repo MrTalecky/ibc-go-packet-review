@@ -1,0 +1,30 @@
+{
+  "answer": {
+    "C": {
+      "1": "yes",
+      "2": "yes",
+      "3": "no",
+      "4": "unknown",
+      "evidence": "1. The receive tx succeeds (375\u2013376), then the test checks one failed app acknowledgement equal to the universal error acknowledgement (382\u2013385). 2. Acknowledgement succeeds (399\u2013400), and the sender\u2019s balance is checked against its starting amount (403\u2013406). 3. No route escrow balance is queried after acknowledgement; only sender and receiver balances are checked (403\u2013411). 4. The test shows the error acknowledgement, but does not inspect whether application state writes rolled back; the cited standard requires rollback on any payload error (PACKET_HANDLER.md:121\u2013123).",
+      "plan": "Record the route escrow balance before sending. After the failed receive and acknowledgement, query that same route escrow account and assert it equals the recorded baseline; retain the sender balance assertion as the nearby control."
+    },
+    "D": {
+      "1": "no",
+      "2": "yes",
+      "3": "yes",
+      "4": "no",
+      "evidence": "1. The direct application test calls OnTimeoutPacket with packet fields and payload, but supplies no non-receipt proof (ibc_module_test.go:407\u2013411); the proof-verification error condition is specified at PACKET_HANDLER.md:201\u2013205. 2. The E2E test obtains a receipt proof, submits MsgTimeout, and checks the sender\u2019s final balance (ibc_v2_test.go:512\u2013527, 530\u2013534). 3. The multiple-payload case expects ErrInvalidPayload (msgs_test.go:51\u201356), consistent with ValidateBasic\u2019s one-payload condition (msgs.go:52\u201354). 4. The packet format permits implementations to reject multiple payloads (PACKET.md:59); it does not require batching support.",
+      "plan": "Set the destination clock just before the packet timeout and submit MsgTimeout with a valid non-receipt proof. Expect rejection and no refund; as a nearby control, advance the destination clock past the timeout and expect success with the sender refunded."
+    }
+  },
+  "usage": {
+    "input_tokens": 55836,
+    "cached_input_tokens": 27648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 552,
+    "reasoning_output_tokens": 0
+  },
+  "loaded": [],
+  "commands": 1,
+  "prompt_sha256": "2f08dda777ca04b75f11b0e3743f09505db8a318f204dc69d5ab6baa1198a1dc"
+}

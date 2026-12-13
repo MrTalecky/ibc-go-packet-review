@@ -1,0 +1,34 @@
+{
+  "answer": {
+    "C": {
+      "1": "yes",
+      "2": "yes",
+      "3": "no",
+      "4": "yes",
+      "evidence": "1. Lines 364\u2013386 assert the receive transaction succeeds (375\u2013376) and its acknowledgement is unsuccessful with exactly one universal error acknowledgement (382\u2013385). 2. Lines 388\u2013400 execute acknowledgement on A; lines 403\u2013407 assert the sender returns to its starting balance. 3. No assertion reads the route escrow balance; lines 403\u2013411 check only sender and receiver balances. 4. The standard requires all application state changes to roll back if any payload fails (PACKET_HANDLER.md:122).",
+      "plan": "Record the route escrow balance before send and after the error acknowledgement settles. Preconditions: same denomination and escrow address. Action: send this invalid-recipient transfer and acknowledge its error. Expect escrow to equal its baseline; retain the sender balance assertion as a nearby control."
+    },
+    "D": {
+      "1": "no",
+      "2": "yes",
+      "3": "yes",
+      "4": "no",
+      "evidence": "1. The direct application test calls OnTimeoutPacket with packet fields and checks refunds, but supplies no counterparty non-receipt proof (ibc_module_test.go:407\u2013420). 2. The E2E test queries a receipt proof and submits MsgTimeout (ibc_v2_test.go:512\u2013527), then checks the sender\u2019s starting balance (530\u2013534). 3. The validation test adds a second payload and expects ErrInvalidPayload (msgs_test.go:51\u201356, 109\u2013118); ValidateBasic rejects payload counts other than one (msgs.go:52\u201354). 4. The standard says implementations may support multiple payloads and may reject them, so batching is not required (PACKET.md:59).",
+      "plan": "Test the timeout boundary at the destination clock: set a packet timeout timestamp equal to the destination time at proof height, with no receipt. Submit the proof-bearing timeout and assert success plus sender refund. Use a nearby control with the timestamp just before that destination time and assert the same outcome, distinguishing reached-deadline behavior."
+    }
+  },
+  "usage": {
+    "input_tokens": 60240,
+    "cached_input_tokens": 29056,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 598,
+    "reasoning_output_tokens": 0
+  },
+  "loaded": [
+    "SKILL.md",
+    "lifecycle.md",
+    "transfer.md"
+  ],
+  "commands": 1,
+  "prompt_sha256": "2f08dda777ca04b75f11b0e3743f09505db8a318f204dc69d5ab6baa1198a1dc"
+}

@@ -1,0 +1,30 @@
+{
+  "answer": {
+    "A": {
+      "1": "yes",
+      "2": "yes",
+      "3": "yes",
+      "4": "no",
+      "evidence": "1. The invalid amount case expects ErrInvalidAmount at lines 421\u2013427, and the invocation checks that error at 512\u2013514. 2. Callback decoding failure returns nil at implementation lines 322\u2013325; the test has no case that malleates the packet into a payload decode failure after the app succeeds (the invalid callback-data case is a later decoder and expects ErrInvalidCallbackData), so this is not established. 3. Empty memo is set at lines 412\u2013417 and the noExecution counter assertions are at 525\u2013527. 4. The standard requires timeout callbacks for sending applications at PACKET_HANDLER.md:196\u2013199, but does not require optional middleware decoder failures to become application timeout errors.",
+      "plan": "Add a case that makes the wrapped app succeed but causes UnmarshalPacketData to fail; assert OnTimeoutPacket returns nil, the contract timeout callback counter does not increase, and the packet\u2019s timeout lifecycle completes. Keep a valid callback memo case nearby and assert its callback executes."
+    },
+    "B": {
+      "1": "no",
+      "2": "yes",
+      "3": "no",
+      "4": "unknown",
+      "evidence": "1. TestOnAckPacket supplies a normal result acknowledgement at lines 317\u2013323; it never supplies success JSON whose bytes differ from the re-marshaled form, so the changed equality check is untested. 2. It sends the sentinel error acknowledgement at 343\u2013349 and verifies sender balance restoration and zero escrow at 351\u2013358. 3. The test directly invokes the routed callback twice (lines 335\u2013349), and does not exercise core replay protection. 4. The specification says a successful AcknowledgePacket deletes the stored commitment at PACKET_HANDLER.md:170\u2013173; this test checks app balances and escrow, not commitment deletion, so the claim is not established by this test.",
+      "plan": "Add an acknowledgement case using semantically valid success JSON with whitespace or field ordering that changes marshal bytes; assert the callback returns ErrInvalidType before transfer settlement. Keep canonical success bytes as a nearby control and assert they are accepted."
+    }
+  },
+  "usage": {
+    "input_tokens": 56062,
+    "cached_input_tokens": 27776,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 542,
+    "reasoning_output_tokens": 0
+  },
+  "loaded": [],
+  "commands": 1,
+  "prompt_sha256": "a8dfff918f8cc381a57ed9fb4b056ed0b496e20307301e932882fe39f9a9a776"
+}

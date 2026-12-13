@@ -1,0 +1,34 @@
+{
+  "answer": {
+    "C": {
+      "1": "yes",
+      "2": "yes",
+      "3": "no",
+      "4": "yes",
+      "evidence": "1. The receive transaction succeeds (`AssertTxSuccess`, lines 375\u2013376) and its acknowledgement is unsuccessful with exactly one universal error acknowledgement (382\u2013385). 2. Acknowledgement succeeds (399\u2013400), then the sender balance equals its starting amount (403\u2013406). 3. No route escrow balance is queried; only sender and unrelated receiver balances are checked (403\u2013411). 4. The standard requires all application state changes to roll back if any payload receive fails (PACKET_HANDLER.md:122).",
+      "plan": "Precondition: record the route escrow balance for this denomination before sending. Action: send this invalid-recipient transfer, receive its error acknowledgement, then acknowledge it on A. Expected: escrow balance returns to the recorded baseline. Nearby control: assert it rises by the transfer amount after send."
+    },
+    "D": {
+      "1": "no",
+      "2": "yes",
+      "3": "yes",
+      "4": "no",
+      "evidence": "1. The direct application test calls `OnTimeoutPacket` with packet fields and checks refund/escrow (410\u2013420), but supplies no non-receipt proof. 2. The E2E test queries a receipt proof and submits it in `MsgTimeout` (516\u2013527), then checks the sender\u2019s starting balance (530\u2013534). 3. `ValidateBasic` rejects payload count other than one (msgs.go:52\u201354); its test appends a payload and expects `ErrInvalidPayload` (msgs_test.go:51\u201356, 111\u2013118). 4. The standard says implementations MAY support multiple payloads and may reject them (PACKET.md:59), so batching is not required.",
+      "plan": "Precondition: set the destination clock just before the packet deadline and retain the sent packet commitment. Action: attempt timeout using a valid non-receipt proof at that proof height. Expected: timeout is rejected and sender balance/commitment remain unchanged. Nearby control: repeat at or after the deadline with a valid non-receipt proof and expect refund."
+    }
+  },
+  "usage": {
+    "input_tokens": 60218,
+    "cached_input_tokens": 29056,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 599,
+    "reasoning_output_tokens": 0
+  },
+  "loaded": [
+    "SKILL.md",
+    "lifecycle.md",
+    "transfer.md"
+  ],
+  "commands": 1,
+  "prompt_sha256": "2f08dda777ca04b75f11b0e3743f09505db8a318f204dc69d5ab6baa1198a1dc"
+}

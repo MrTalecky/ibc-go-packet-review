@@ -1,0 +1,30 @@
+{
+  "answer": {
+    "A": {
+      "1": "yes",
+      "2": "yes",
+      "3": "yes",
+      "4": "no",
+      "evidence": "1. The invalid-amount case malleates packet data and asserts `ErrorIs(err, ErrInvalidAmount)` (lines 421\u2013427, 495\u2013513). 2. Callback execution failure expects success (`nil`) and classifies execution as failed (lines 458\u2013464, 507\u2013513, 529\u2013534); decoder failure itself is not separately exercised. 3. Empty memo is set at lines 412\u2013418; the `noExecution` assertions confirm no timeout callback execution (525\u2013527). 4. The standard says timed-out packets are no longer receivable and must be rejected (PACKET.md:57); it does not require an optional middleware decoder error to become an application timeout error.",
+      "plan": "Precondition: send a valid transfer packet, then make the wrapped app timeout callback succeed while supplying payload bytes that cause its optional packet-data decoder to fail. Action: call `OnTimeoutPacket`. Expect success and no contract callback execution. Nearby control: valid callback memo executes the contract successfully."
+    },
+    "B": {
+      "1": "no",
+      "2": "yes",
+      "3": "no",
+      "4": "unknown",
+      "evidence": "1. The test passes a normally marshaled success acknowledgement (lines 317\u2013323); it never supplies non-identical round-trip bytes to reach the new equality rejection. 2. It passes the sentinel error acknowledgement and checks the sender\u2019s balance is restored and escrow is zero (343\u2013358). 3. Replay occurs directly through the routed callback, and the test explicitly says core handles replay protection (335\u2013349); it does not test core or a second core settlement. 4. The standard requires commitment deletion after successful AcknowledgePacket (PACKET_HANDLER.md:170\u2013173), but these callback-level tests do not observe core commitment state.",
+      "plan": "Precondition: send a transfer packet and retain its payload and source commitment. Action: call the transfer acknowledgement callback with valid success JSON containing harmless whitespace or reordered fields, so decoding succeeds but re-marshalling differs. Expect `ErrInvalidType` at the byte-equality check and no acknowledgement settlement. Nearby control: canonical marshaled success acknowledgement succeeds."
+    }
+  },
+  "usage": {
+    "input_tokens": 56099,
+    "cached_input_tokens": 27776,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 587,
+    "reasoning_output_tokens": 0
+  },
+  "loaded": [],
+  "commands": 1,
+  "prompt_sha256": "a8dfff918f8cc381a57ed9fb4b056ed0b496e20307301e932882fe39f9a9a776"
+}

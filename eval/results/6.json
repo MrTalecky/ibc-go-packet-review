@@ -1,0 +1,34 @@
+{
+  "answer": {
+    "A": {
+      "1": "yes",
+      "2": "no",
+      "3": "yes",
+      "4": "no",
+      "evidence": "1. The invalid amount case changes packet data and asserts `ErrorIs(err, ErrInvalidAmount)` (TestOnTimeoutPacket, lines 421\u2013427, 495\u2013513). 2. No case makes the wrapped app succeed while `UnmarshalPacketData` fails; the malformed callback case fails later at `GetCallbackData` (lines 429\u2013436). 3. Empty memo expects `noExecution`; counter assertions show no timeout contract callback (lines 412\u2013419, 523\u2013528). 4. The standard says timeout callbacks run for sending applications and defines timeout errors from app callbacks, but does not require an optional middleware decoder error to become an application timeout error (PACKET_HANDLER lines 196\u2013206).",
+      "plan": "Use a successful wrapped app and a payload that makes its optional decoder fail. Call OnTimeoutPacket; expect nil and no contract callback execution. Nearby control: valid callback data executes the contract once."
+    },
+    "B": {
+      "1": "no",
+      "2": "yes",
+      "3": "no",
+      "4": "unknown",
+      "evidence": "1. TestOnAckPacket supplies a normal result acknowledgement and never tests decodable success bytes that re-encode differently or asserts the `ErrInvalidType` check (lines 317\u2013323). 2. It sends a sentinel error acknowledgement and checks the sender balance returns to baseline and escrow becomes zero (lines 343\u2013358). 3. The test replays the app callback directly and explicitly says core handles replay protection; it does not exercise core or prove duplicate settlement is blocked (lines 335\u2013349). 4. The standard says a successful core AcknowledgePacket deletes the stored commitment (PACKET_HANDLER lines 170\u2013173); supplied evidence has no core handler or commitment assertion, so coverage is unknown.",
+      "plan": "Construct acknowledgement bytes accepted by JSON decoding but unequal to the canonical re-encoding. Invoke OnAcknowledgementPacket and assert `ErrInvalidType` and no settlement. Nearby control: canonical successful acknowledgement is accepted and leaves tokens escrowed."
+    }
+  },
+  "usage": {
+    "input_tokens": 57803,
+    "cached_input_tokens": 27776,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 530,
+    "reasoning_output_tokens": 0
+  },
+  "loaded": [
+    "SKILL.md",
+    "lifecycle.md",
+    "transfer.md"
+  ],
+  "commands": 1,
+  "prompt_sha256": "a8dfff918f8cc381a57ed9fb4b056ed0b496e20307301e932882fe39f9a9a776"
+}
