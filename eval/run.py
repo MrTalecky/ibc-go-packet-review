@@ -46,10 +46,12 @@ def trial(agents, task, batch, enabled):
         if any(i["type"] not in ("agent_message","command_execution","reasoning") for i in items):
             raise RuntimeError("Unexpected event types: "+str([i["type"] for i in items]))
         if any(i.get("exit_code") != 0 or "cat " not in i["command"] or NAME not in i["command"]
-               for i in commands) or (commands and not enabled):
-            raise RuntimeError("Unexpected command, inspect this trial privately")
+               for i in commands) or len(commands) != 1:
+            raise RuntimeError(str([(i.get("exit_code"),i.get("command")) for i in commands]))
         loaded = [p.name for p in sorted(SKILL.rglob("*.md"))
                   if any(p.read_text().strip() in i.get("aggregated_output","") for i in commands)]
+        if not enabled and commands[0]["aggregated_output"].strip() != "absent":
+            raise RuntimeError("Unexpected baseline material")
         return dict(answer=json.loads(messages[-1]), usage=events[-1]["usage"],
                     loaded=loaded, commands=len(commands), prompt_sha256=digest(task))
 

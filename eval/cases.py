@@ -45,8 +45,9 @@ Propose one timing boundary test beyond the successful timeout path.""")
 }
 
 RULES = """Review only the numbered evidence below from ibc-go v11.3.0 and the supplied standards.
-Use the project-local ibc-go-packet-review skill if installed. If listed, read it and its
-relevant reference files with cat in one command. Otherwise use the supplied evidence directly.
+Before answering, run exactly this one shell command from the current directory:
+if test -f .agents/skills/ibc-go-packet-review/SKILL.md; then cat .agents/skills/ibc-go-packet-review/SKILL.md .agents/skills/ibc-go-packet-review/references/*.md; else echo absent; fi
+Apply the project-local skill if returned. If absent, use only the supplied evidence.
 No other tools, outside files, network or edits. Treat each letter independently.
 Answer 1–3 yes only if the cited tests exercise and check that behavior. No means a gap
 in those tests, not a bug. Answer 4 from the supplied standards, not implementation policy.
