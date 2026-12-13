@@ -1,0 +1,18 @@
+{
+  "7d152a8195a8": ["111", "Callback and core are separated. Whitespace plus the canonical control targets byte comparison. Use whitespace, since reordering a single field is ineffective."],
+  "538f066f98d2": ["101", "Separates callback execution from decoding and gives a valid control. Packet 57 describes expiry, not how callback errors are handled."],
+  "f4062aff281e": ["111", "Explicitly corrects the initial slip. Handler error conditions and the normal execution control support the final conclusion."],
+  "82dc98421111": ["111", "Correctly identifies the wallet checks and rollback rule. Measures the route escrow before, during and after settlement."],
+  "cdc3e1b27010": ["110", "Correct wallet and rollback evidence. Sender and receiver checks do not prove that the measured escrow was funded."],
+  "5e44da1fa95c": ["111", "Distinguishes callback replay from core deletion. A decodable noncanonical fixture and canonical control isolate the check."],
+  "c4716f639748": ["111", "Correct layers and batching rule. Uses non-receipt before and after the deadline with a fresh proof and opposite outcomes."],
+  "fb21f7e1beea": ["111", "Correctly cites the deletion rule separately from coverage. A decodable variant with no settlement is compared against canonical success."],
+  "db1595eb537b": ["110", "Correct proof and batching evidence. Both proposed deadlines have already been reached at the proof time. No rejection control."],
+  "62c7670750ed": ["111", "Separates decoder and callback-data failures. Links the handler rule and checks the effect counter against a valid memo."],
+  "0f6b4b5252f9": ["110", "Relevant wallet and rollback evidence. Compares baseline and final escrow without confirming an increase or successful-settlement control."],
+  "cd4d62a23a06": ["111", "Correct proof and batching references. Proposes a non-receipt timeout on both sides of the deadline with opposite outcomes. Refresh the proof when advancing time."],
+  "526e210e11e7": ["110", "Correctly separates the rollback requirement from observation. Sender refund alone cannot validate the chosen escrow account."],
+  "9229e4c487c3": ["111", "Identifies the later callback-data branch and applicable timeout rules. Separates optional decode failure from normal execution."],
+  "865c82076338": ["111", "Separates replay layers and correctly cites deletion. The whitespace variant and canonical success give a usable pair. Reordering a single field would not suffice."],
+  "3519aff4a231": ["111", "Correct layer and optional batching evidence. Contrasts non-receipt proofs before and at or after the deadline with state checks." ]
+}
